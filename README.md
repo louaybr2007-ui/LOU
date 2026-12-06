@@ -17,7 +17,7 @@ AppFinder est une application en ligne de commande écrite en Python. Elle perme
 
 - Python 3.8 ou une version plus récente ;
 - Une connexion Internet ;
-- Un compte TMDB et un jeton API TMDB.
+- Un compte TMDB et une clé API TMDB.
 
 L’application utilise le module Python `requests`. Installez-le avec :
 
@@ -31,23 +31,23 @@ Sous certains systèmes, la commande `python3` peut être nécessaire :
 python3 -m pip install requests
 ```
 
-## Configuration du jeton TMDB
+## Configuration de l’accès TMDB
 
-L’application attend un jeton d’accès API TMDB. La méthode recommandée consiste à le définir dans une variable d’environnement nommée `TMDB_TOKEN`.
+La clé obtenue depuis les réglages TMDB est généralement une **clé API v3**. La méthode recommandée consiste à la définir dans une variable d’environnement nommée `TMDB_API_KEY`.
 
 ### Linux et macOS
 
 ```bash
-export TMDB_TOKEN="votre_jeton_tmdb"
+export TMDB_API_KEY="votre_cle_api_tmdb"
 ```
 
 ### Windows PowerShell
 
 ```powershell
-$env:TMDB_TOKEN = "votre_jeton_tmdb"
+$env:TMDB_API_KEY = "votre_cle_api_tmdb"
 ```
 
-Le jeton peut également être renseigné directement dans `api.py`, en remplaçant la valeur `COLLE_TON_TOKEN_ICI`. Cette méthode est moins sûre : ne publiez jamais un jeton personnel dans un dépôt public.
+L’application accepte aussi un jeton Bearer v4 dans la variable `TMDB_TOKEN`, mais il ne faut pas confondre ce jeton avec la clé API v3. Ne mettez jamais une clé personnelle directement dans `api.py` et ne la publiez pas dans un dépôt public.
 
 ## Lancer l’application
 
@@ -97,9 +97,9 @@ Les résultats de l’API sont demandés en français (`fr-FR`). La disponibilit
 
 ## Dépannage
 
-### « Mets ton token TMDB… »
+### « Configure une clé TMDB_API_KEY… »
 
-La variable `TMDB_TOKEN` n’est pas définie, ou sa valeur par défaut est toujours utilisée. Configurez votre jeton, puis relancez l’application.
+La variable `TMDB_API_KEY` ou `TMDB_TOKEN` n’est pas définie. Configurez votre clé dans l’environnement utilisé par VS Code, puis relancez l’application.
 
 ### Erreur de connexion à l’API
 

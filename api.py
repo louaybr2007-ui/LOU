@@ -1,32 +1,44 @@
 import os
+
 import requests
 
-# ===== CONFIG (colle ton token TMDB ici ou dans la variable TMDB_TOKEN) =====
-API_TOKEN = os.environ.get("TMDB_TOKEN", "COLLE_TON_TOKEN_ICI")
+# Configuration TMDB : utilisez une seule des deux variables.
+# - TMDB_API_KEY : clé API v3, envoyée dans les paramètres de la requête.
+# - TMDB_TOKEN : jeton Bearer v4, envoyé dans l'en-tête Authorization.
+API_KEY = os.environ.get("TMDB_API_KEY", "").strip()
+API_TOKEN = os.environ.get("TMDB_TOKEN", "").strip()
+
 BASE_URL = "https://api.themoviedb.org/3"
 LANGUE = "fr-FR"
 PAYS = "TN"
-# ===========================================================================
 
-headers = {
-    "Authorization": f"Bearer {API_TOKEN}",
+HEADERS = {
     "accept": "application/json"
 }
+
+if API_TOKEN:
+    HEADERS["Authorization"] = f"Bearer {API_TOKEN}"
+
+
+def authentification_configuree():
+    """Retourne True si une clé v3 ou un jeton v4 est disponible."""
+    return bool(API_KEY or API_TOKEN)
 
 
 def appeler_api(endpoint, params=None):
     url = BASE_URL + endpoint
+    parametres = dict(params or {})
+    parametres["language"] = LANGUE
 
-    if params is None:
-        params = {}
-
-    params["language"] = LANGUE
+    # Une clé obtenue depuis les réglages TMDB est généralement une clé v3.
+    if API_KEY:
+        parametres["api_key"] = API_KEY
 
     try:
         response = requests.get(
             url,
-            headers=headers,
-            params=params,
+            headers=HEADERS,
+            params=parametres,
             timeout=15
         )
 
@@ -34,7 +46,7 @@ def appeler_api(endpoint, params=None):
         return response.json()
 
     except requests.exceptions.RequestException as erreur:
-        print("Erreur API :", erreur)
+        print("Erreur API TMDB :", erreur)
         return None
 
 

@@ -38,9 +38,10 @@ def menu_film(film):
 
 
 def main():
-    if api.API_TOKEN == "COLLE_TON_TOKEN_ICI":
-        print("Erreur : mets ton token TMDB dans api.py (API_TOKEN) "
-              "ou dans la variable TMDB_TOKEN.")
+    if not api.authentification_configuree():
+        print("Erreur : configure une clé TMDB_API_KEY (clé v3) ou "
+              "un jeton TMDB_TOKEN (Bearer v4) dans les variables "
+              "d'environnement.")
         return
 
     choix = 0
