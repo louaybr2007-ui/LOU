@@ -47,6 +47,16 @@ export TMDB_API_KEY="votre_cle_api_tmdb"
 $env:TMDB_API_KEY = "votre_cle_api_tmdb"
 ```
 
+### Configuration locale dans VS Code
+
+Pour éviter d’utiliser le terminal, copiez `.env.example` dans le même dossier sous le nom `.env`, puis remplacez la valeur d’exemple par votre nouvelle clé :
+
+```text
+TMDB_API_KEY=votre_nouvelle_cle_api_tmdb
+```
+
+Le fichier `.env` est ignoré par Git et n’est donc pas envoyé sur GitHub. Le programme le charge automatiquement au démarrage.
+
 L’application accepte aussi un jeton Bearer v4 dans la variable `TMDB_TOKEN`, mais il ne faut pas confondre ce jeton avec la clé API v3. Ne mettez jamais une clé personnelle directement dans `api.py` et ne la publiez pas dans un dépôt public.
 
 ## Lancer l’application
@@ -84,6 +94,7 @@ Si le fichier est supprimé, les favoris enregistrés localement seront perdus, 
 ```text
 .
 ├── api.py                 # Appels à l’API TMDB
+├── .env.example           # Modèle de configuration locale, sans secret
 ├── favoris.py             # Lecture et gestion des favoris locaux
 ├── fichier.py             # Recherche et affichage des détails d’un film
 ├── film.py                # Films populaires et catégories

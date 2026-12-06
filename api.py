@@ -2,6 +2,29 @@ import os
 
 import requests
 
+
+def charger_env_local():
+    """Charge les variables simples du fichier .env, s’il existe."""
+    chemin = os.path.join(os.path.dirname(__file__), ".env")
+
+    if not os.path.exists(chemin):
+        return
+
+    with open(chemin, "r", encoding="utf-8") as fichier_env:
+        for ligne in fichier_env:
+            ligne = ligne.strip()
+            if not ligne or ligne.startswith("#") or "=" not in ligne:
+                continue
+
+            nom, valeur = ligne.split("=", 1)
+            nom = nom.strip()
+            valeur = valeur.strip().strip("\"'")
+            if not os.environ.get(nom):
+                os.environ[nom] = valeur
+
+
+charger_env_local()
+
 # Configuration TMDB : utilisez une seule des deux variables.
 # - TMDB_API_KEY : clé API v3, envoyée dans les paramètres de la requête.
 # - TMDB_TOKEN : jeton Bearer v4, envoyé dans l'en-tête Authorization.
